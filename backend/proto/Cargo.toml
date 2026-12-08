@@ -1,0 +1,13 @@
+[package]
+name = "cloth_proto"
+version = "0.1.0"
+edition = "2024"
+description = "Protocol Buffers wire format (proto/elf_cloth.proto) between the viewer and the server"
+
+[dependencies]
+cloth_core = { path = "../cloth_core" }
+prost = "0.14"
+
+[build-dependencies]
+prost-build = "0.14"
+protox = "0.10"

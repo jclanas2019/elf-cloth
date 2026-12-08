@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@source "../index.html";
+@source "../js";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+@layer components {
+  .panel-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.25em] text-emerald-300/90;
+  }
+  .row {
+    @apply flex items-center justify-between text-sm text-stone-300;
+  }
+  .row output {
+    @apply tabular-nums text-xs text-amber-200/90;
+  }
+  .slider {
+    @apply mt-1.5 h-1 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-emerald-400;
+  }
+  .btn {
+    @apply rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-stone-200 transition hover:border-emerald-400/60 hover:bg-emerald-400/10 active:scale-[0.98];
+  }
+  .anim-btn {
+    @apply rounded-lg border border-white/10 bg-white/5 px-2 py-2 text-xs text-stone-300 transition hover:border-emerald-400/60 hover:text-white;
+  }
+  .anim-btn.active {
+    @apply border-amber-300/70 bg-amber-300/15 text-amber-100;
+  }
+  .chip {
+    @apply flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2 py-2;
+  }
+  .toggle {
+    @apply h-4 w-4 cursor-pointer accent-emerald-400;
+  }
+}

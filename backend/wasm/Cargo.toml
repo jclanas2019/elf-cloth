@@ -1,0 +1,18 @@
+[package]
+name = "elf_cloth_wasm"
+version = "0.1.0"
+edition = "2024"
+description = "The Bevy + Rapier cloth of cloth_core, compiled to WebAssembly for the browser"
+
+[lib]
+# cdylib -> the .wasm module for wasm-bindgen; rlib -> lets `cargo check/test` build it natively.
+# (A staticlib makes no sense here: wasm-bindgen needs the linked cdylib.)
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cloth_core = { path = "../cloth_core" }
+wasm-bindgen = "0.2"
+
+# Instant::now() & friends need the browser clock on wasm32-unknown-unknown
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+bevy = { version = "0.20", default-features = false, features = ["std", "web"] }

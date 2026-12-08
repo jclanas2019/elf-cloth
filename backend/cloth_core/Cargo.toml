@@ -1,0 +1,15 @@
+[package]
+name = "cloth_core"
+version = "0.1.0"
+edition = "2024"
+description = "Rapier soft-body skirt cloth for the elf (shared by the server and the WASM build)"
+
+[dependencies]
+bevy = { version = "0.20", default-features = false, features = ["std"] }
+bevy_rapier3d = { version = "0.37", default-features = false, features = ["dim3"] }
+serde = { version = "1", features = ["derive"] }
+log = "0.4"
+serde_json = "1"
+
+[dev-dependencies]
+serde_json = "1"

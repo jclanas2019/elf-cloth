@@ -1,0 +1,73 @@
+// Wire protocol between the web viewer and the native cloth server (WebSocket /ws).
+//
+// Single source of truth: the Rust server compiles it at build time (backend/proto via prost +
+// protox) and the browser loads it at runtime (protobufjs). Negotiated with the WebSocket
+// subprotocol "elf-cloth.v1.proto": one binary frame = one message. Clients that do not ask for
+// it get the equivalent JSON messages (subprotocol "elf-cloth.v1.json" or none).
+//
+// Conventions: world space, metres, Y up. Particle i = chain * rings + ring (ring 0 = waist).
+syntax = "proto3";
+
+package elf_cloth.v1;
+
+// ---------------------------------------------------------------- browser -> server
+
+message ClientMessage {
+  oneof msg {
+    Pose pose = 1;
+    Config config = 2;
+    Reset reset = 3;
+  }
+}
+
+// Animated pose of one frame. Send either `pin` (compact, what the viewer does) or `targets`.
+message Pose {
+  // x, y, z of every particle as if the skirt were rigid on the hips (particles * 3 floats).
+  repeated float targets = 1;
+  // ax, ay, az, bx, by, bz, radius per leg capsule (capsules * 7 floats).
+  repeated float capsules = 2;
+  // Column-major 4x4 matrix (16 floats) mapping the rig's rest positions to world space
+  // (hips_world * hips_inverse_bind). The server computes the targets: 64 bytes instead of ~1 KB.
+  repeated float pin = 3;
+}
+
+// Cloth parameters. Unset fields keep their default value.
+message Config {
+  repeated float wind = 1;                   // 3 floats, m/s²
+  optional float turbulence = 2;             // m/s²
+  optional float gravity = 3;                // m/s², positive = down
+  optional float stretch_hz = 4;             // stretch stiffness (natural frequency)
+  optional float bend_hz = 5;                // bending stiffness (natural frequency)
+  optional float damping_ratio = 6;
+  optional float deformation_damping = 7;    // 1/s
+  optional float air_drag = 8;               // 1/s
+  optional float particle_mass = 9;          // kg
+  optional float shape_stiffness = 10;       // 1/s², pull toward the animated shape
+  optional float tether_range = 11;          // scale of the tether radii
+}
+
+// Rebuild the cloth in the current pose.
+message Reset {}
+
+// ---------------------------------------------------------------- server -> browser
+
+message ServerMessage {
+  oneof msg {
+    Hello hello = 1;
+    Cloth cloth = 2;
+  }
+}
+
+// First message after connecting.
+message Hello {
+  uint32 chains = 1;
+  uint32 rings = 2;
+  string engine = 3;
+  string protocol = 4;   // negotiated encoding: "protobuf" or "json"
+}
+
+// Simulated particles after a physics step.
+message Cloth {
+  uint32 frame = 1;
+  repeated float positions = 2;   // x, y, z per particle
+}

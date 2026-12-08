@@ -1,0 +1,11 @@
+{
+  "name": "elf-cloth-frontend",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

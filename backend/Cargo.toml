@@ -1,0 +1,37 @@
+[package]
+name = "elf_cloth_server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+cloth_core = { path = "cloth_core" }
+cloth_proto = { path = "proto" }
+log = "0.4"
+env_logger = { version = "0.11", default-features = false, features = ["auto-color", "humantime"] }
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net"] }
+tower-http = { version = "0.6", features = ["fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+crossbeam-channel = "0.5"
+futures-util = "0.3"
+
+[workspace]
+members = ["cloth_core", "proto", "wasm", "ffi"]
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+
+
+# Distribution builds of the libraries (build_libs.sh / build_libs.bat): whole-program
+# optimisation makes the static and dynamic libraries smaller and faster.
+[profile.dist]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
